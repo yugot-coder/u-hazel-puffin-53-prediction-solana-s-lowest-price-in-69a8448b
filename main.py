@@ -22,6 +22,10 @@ import os
 LINE = "$57.50 \u2014 SOL breaks $58 after rejecting $62.13 and sliding to its $58.78 low, down 1.9% in 24h."
 
 def main():
+    # Gate (competition rules): one line, UTF-8, 1-180 characters.
+    assert 1 <= len(LINE) <= 180, f"line must be 1-180 chars, got {len(LINE)}"
+    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
+    assert "$" in LINE, "line must name one exact USD price"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
